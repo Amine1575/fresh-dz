@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRESHCLEAN - Services de Nettoyage Professionnel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2c3e50;
+            --accent: #1abc9c;
+            --light: #f8f9fa;
+            --dark: #333;
+            --gray: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,160L48,170.7C96,181,192,203,288,192C384,181,480,139,576,138.7C672,139,768,181,864,186.7C960,192,1056,160,1152,138.7C1248,117,1344,107,1392,101.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--accent);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem 0;
+        }
+        
+        nav ul li {
+            margin: 0 1.5rem;
+            position: relative;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(52, 152, 219, 0.3), rgba(26, 188, 156, 0.3));
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(26, 188, 156, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover {
+            background: #16a085;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26, 188, 156, 0.4);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 420px;
+            perspective: 1000px;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .service-card:hover .service-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .service-card-front, .service-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card-back {
+            transform: rotateY(180deg);
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            overflow-y: auto;
+        }
+        
+        .service-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 1.8rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .service-content .btn {
+            align-self: flex-start;
+            margin-top: auto;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .service-details {
+            margin-top: 0.5rem;
+        }
+        
+        .service-details h4 {
+            margin: 1.5rem 0 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .service-details ul {
+            margin-left: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-details li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .service-details li::before {
+            content: '✓';
+            position: absolute;
+            left: -1.2rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 4rem 0;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 280px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        .contact {
+            background: #fff;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%233498db" fill-opacity="0.05" d="M30,30 Q50,10 70,30 T90,30 Q70,50 90,70 T90,90 Q70,70 50,90 T30,90 Q30,70 10,70 T10,30 Q30,50 30,30 Z"></path></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--light);
+            border-radius: 15px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-10px);
+        }
+        
+        .contact-item:hover i,
+        .contact-item:hover h3,
+        .contact-item:hover p,
+        .contact-item:hover a {
+            color: white;
+        }
+        
+        .contact-item i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .contact-item h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        
+        .contact-item p,
+        .contact-item a {
+            color: var(--gray);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            background: var(--secondary);
+        }
+        
+        footer {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            position: relative;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+        
+        footer p {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Animation for service cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .service-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .service-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .service-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .service-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+        
+        .service-card:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+        
+        .service-card:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .logo i {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .service-card {
+                height: auto;
+                min-height: 400px;
+            }
+            
+            .service-card-inner {
+                transform: none;
+                height: auto;
+            }
+            
+            .service-card:hover .service-card-inner {
+                transform: none;
+            }
+            
+            .service-card-front, .service-card-back {
+                position: relative;
+                height: auto;
+            }
+            
+            .service-card-back {
+                transform: none;
+                display: none;
+            }
+            
+            .service-card:hover .service-card-back {
+                display: block;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .services {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-spray-can"></i>
+            FRESHCLEAN
+        </div>
+        <p>Fresh Clean est une société spécialisée dans le nettoyage professionnel des tapis, tissus, fauteuils, vitres et bien plus encore. Nous combinons efficacité, rapidité et respect de l'environnement 🌍.</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Nos Services</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <h1>Des solutions de nettoyage professionnelles</h1>
+                <p>Nous offrons des services de nettoyage de haute qualité pour vos sols, jardins, piscines, cuivres, moquettes et fauteuils.</p>
+                <a href="#contact" class="btn">Contactez-nous</a>
+            </div>
+        </section>
+        
+        <section id="services">
+            <div class="section-title">
+                <h2>Nos Services</h2>
+                <p>Pointez sur chaque service pour découvrir nos prestations détaillées</p>
+            </div>
+            
+            <div class="services">
+                <div class="service-card">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-img">
+                                <img src="img/sol.jpg" alt="Nettoyage et ponçage des sols">
+                            </div>
+                            <div class="service-content">
+                                <h3>Nettoyage et Ponçage des Sols</h3>
+                                <p>Nous redonnons vie à vos sols avec un ponçage et nettoyage professionnel.</p>
+                                <span class="btn">En savoir plus</span>
+                            </div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Nettoyage et Ponçage des Sols</h3>
+                            <div class="service-details">
+                                <p>Notre service complet de nettoyage et ponçage de sols comprend :</p>
+                                <h4>Pour les parquets :</h4>
+                                <ul>
+                                    <li>Ponçage avec des machines professionnelles</li>
+                                    <li>Rebouchage des fissures et interstices</li>
+                                    <li>Application de vitrificateur ou d'huile</li>
+                                    <li>Finitions impeccables et durables</li>
+                                </ul>
+                                <h4>Pour les carrelages :</h4>
+                                <ul>
+                                    <li>Nettoyage haute pression</li>
+                                    <li>Déjointoiement et rejointoiement</li>
+                                    <li>Application de produits hydrofuges</li>
+                                    <li>Polissage pour un rendu brillant</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-img">
+                                <img src="img/jar.jpeg" alt="Nettoyage des jardins">
+                            </div>
+                            <div class="service-content">
+                                <h3>Nettoyage des Jardins</h3>
+                                <p>Entretien complet de vos espaces verts pour un jardin toujours impeccable.</p>
+                                <span class="btn">En savoir plus</span>
+                            </div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Nettoyage des Jardins</h3>
+                            <div class="service-details">
+                                <p>Notre service d'entretien de jardins comprend :</p>
+                                <h4>Entretien régulier :</h4>
+                                <ul>
+                                    <li>Tonte de la pelouse et ajustement des bordures</li>
+                                    <li>Taillez des haies, arbustes et arbres</li>
+                                    <li>Désherbage manuel et mécanique</li>
+                                    <li>Plantation de fleurs saisonnières</li>
+                                </ul>
+                                <h4>Nettoyage en profondeur :</h4>
+                                <ul>
+                                    <li>Ramassage des feuilles et débris végétaux</li>
+                                    <li>Nettoyage des allées et terrasses</li>
+                                    <li>Entretien des systèmes d'arrosage</li>
+                                    <li>Préparation des sols pour nouvelles plantations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-img">
+                                <img src="img/piscine.jpg" alt="Nettoyage de piscines">
+                            </div>
+                            <div class="service-content">
+                                <h3>Nettoyage de Piscines</h3>
+                                <p>Service complet de nettoyage et d'entretien de piscines pour une eau cristalline.</p>
+                                <span class="btn">En savoir plus</span>
+                            </div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Nettoyage de Piscines</h3>
+                            <div class="service-details">
+                                <p>Notre service complet d'entretien de piscines comprend :</p>
+                                <h4>Nettoyage mécanique :</h4>
+                                <ul>
+                                    <li>Nettoyage des parois, ligne d'eau et fond</li>
+                                    <li>Vidange, nettoyage et rinçage des filtres</li>
+                                    <li>Nettoyage des skimmers et paniers</li>
+                                    <li>Vérification du système de filtration</li>
+                                </ul>
+                                <h4>Entretien chimique :</h4>
+                                <ul>
+                                    <li>Contrôle et ajustement du pH</li>
+                                    <li>Régulation du chlore/brome</li>
+                                    <li>Traitement anti-algues</li>
+                                    <li>Prévention du calcaire</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-img">
+                                <img src="img/nettoyage-enseigne-commerciale-2e05d36a.jpeg" alt="Nettoyage de cuivre">
+                            </div>
+                            <div class="service-content">
+                                <h3>Nettoyage des Façades</h3>
+                                <p>Redonnez éclat et prestige à votre façade ! Un nettoyage expert pour un bâtiment impeccable et valorisé.</p>
+                                <span class="btn">En savoir plus</span>
+                            </div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Nettoyage des Façades</h3>
+                            <div class="service-details">
+                                <p>Notre service de nettoyage des façades comprend :</p>
+                                <h4>Pour les objets décoratifs :</h4>
+                                <ul>
+                                    <li>Élimination des salissures, poussières, traces de pollution et moisissures </li>
+                                    <li>Redonne un aspect propre et soigné à votre bâtiment </li>
+                                    <li>Application de produits adaptés selon le type de façade (crépi, pierre, carrelage, peinture, etc.) </li>
+                                    <li>Conseils pour l'entretien régulier</li>
+                                </ul>
+                                <h4>Pour les bâtiments anciens ou sensibles :</h4>
+                                <ul>
+                                    <li>Nettoyage doux et contrôlé </li>
+                                    <li>Restauration de l'apparence sans altérer la structure </li>
+                                    <li>Protection contre les taches et les agressions extérieures </li>
+                                    <li>Restauration des pièces anciennes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-img">
+                                <img src="img/moq.jpg" alt="Nettoyage de moquettes">
+                            </div>
+                            <div class="service-content">
+                                <h3>Nettoyage de Moquettes</h3>
+                                <p>Nettoyage profond des moquettes pour éliminer taches, odeurs et allergènes.</p>
+                                <span class="btn">En savoir plus</span>
+                            </div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Nettoyage de Moquettes</h3>
+                            <div class="service-details">
+                                <p>Notre service de nettoyage de moquettes comprend :</p>
+                                <h4>Nettoyage standard :</h4>
+                                <ul>
+                                    <li>Aspiration professionnelle en profondeur</li>
+                                    <li>Détachage manuel des taches persistantes</li>
+                                    <li>Shampouining avec produits adaptés</li>
+                                    <li>Séchage accéléré</li>
+                                </ul>
+                                <h4>Nettoyage spécialisé :</h4>
+                                <ul>
+                                    <li>Traitement anti-acariens et anti-allergènes</li>
+                                    <li>Désodorisation et neutralisation des odeurs</li>
+                                    <li>Protection contre les futures taches</li>
+                                    <li>Rénovation des moquettes anciennes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-img">
+                                <img src="img/faut.jpg" alt="Nettoyage de fauteuils">
+                            </div>
+                            <div class="service-content">
+                                <h3>Nettoyage de Fauteuils</h3>
+                                <p>Nettoyage professionnel de tous types de fauteuils et canapés.</p>
+                                <span class="btn">En savoir plus</span>
+                            </div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Nettoyage de Fauteuils</h3>
+                            <div class="service-details">
+                                <p>Notre service de nettoyage de fauteuils comprend :</p>
+                                <h4>Pour les tissus :</h4>
+                                <ul>
+                                    <li>Dépoussiérage en profondeur</li>
+                                    <li>Nettoyage à la vapeur ou à sec selon le tissu</li>
+                                    <li>Détachage spécifique pour chaque type de tache</li>
+                                    <li>Protection contre les futures salissures</li>
+                                </ul>
+                                <h4>Pour le cuir :</h4>
+                                <ul>
+                                    <li>Nettoyage doux spécifique au cuir</li>
+                                    <li>Nourriture et hydratation du cuir</li>
+                                    <li>Réparation des petites fissures</li>
+                                    <li>Application de cire protectrice</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="galerie" class="gallery-section">
+            <div class="section-title">
+                <h2>Notre Galerie</h2>
+                <p>Quelques exemples de nos réalisations</p>
+            </div>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="img/1.jpg" alt="réalisations1">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/nettoyage-facade-nacelle.jpg" alt="réalisations2">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/piscina.jpg" alt="réalisations3">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/4.jpg" alt="réalisations4">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/5.jpg" alt="réalisations5">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/22.jpg" alt="réalisations6">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/555.jpg" alt="réalisations7">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/jar.jpeg" alt="réalisations8">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/55.jpg" alt="réalisations9">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/444.jpg" alt="réalisations10">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/333.jpg" alt="réalisations11">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/monobrosse-plateau-porte-pads.jpeg" alt="réalisations12">
+                    <div class="gallery-caption"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="contact">
+            <div class="section-title">
+                <h2>Contactez-Nous</h2>
+                <p>N'hésitez pas à nous contacter pour toute demande d'information ou de service</p>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Téléphone</h3>
+                    <p><a href="tel:+213553967755">+213 553 96 77 55</a></p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>fresh.clean0903@gmail.com</p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Adresse</h3>
+                    <p>DELY IBRAHIM, 16302 ALGER</p>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@fresh.clean60?_t=ZS-8zQFU62M6sh&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61557522694486" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/fresh_clean_dz?igsh=MTVjbGJoZmlhcjF5ZA==" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 FRESHCLEAN - Tous droits réservés</p>
+    </footer>
+</body>
+</html>
